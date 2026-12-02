@@ -14,15 +14,9 @@
 
     var currentIndex = 0;
 
-    function isMobileFeatures() {
-      return window.matchMedia('(max-width: 767px)').matches;
-    }
-
     function getItems() {
-      if (isMobileFeatures()) {
-        return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
-      }
-      return Array.prototype.slice.call(viewport.querySelectorAll('.features-slide'));
+      /* One card per arrow click on all breakpoints (avoids blank slide space) */
+      return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
     }
 
     function updateArrows() {
@@ -97,6 +91,39 @@
 
     prevBtn.addEventListener('click', function () { scrollFaculty(-1); });
     nextBtn.addEventListener('click', function () { scrollFaculty(1); });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
+
+  function initProgrammeForSlider() {
+    var track = document.getElementById('programmeForTrack');
+    var prevBtn = document.querySelector('.programme-for-arrow.prev');
+    var nextBtn = document.querySelector('.programme-for-arrow.next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function getScrollAmount() {
+      var card = track.querySelector('.programme-for-card');
+      if (!card) return 280;
+      var styles = window.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      return card.offsetWidth + gap;
+    }
+
+    function updateArrows() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= maxScroll - 4 || maxScroll <= 0;
+    }
+
+    function scrollTrack(direction) {
+      var amount = getScrollAmount();
+      var nextLeft = Math.round(track.scrollLeft / amount) * amount + direction * amount;
+      track.scrollTo({ left: Math.max(0, nextLeft), behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', function () { scrollTrack(-1); });
+    nextBtn.addEventListener('click', function () { scrollTrack(1); });
     track.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows);
     updateArrows();
@@ -311,6 +338,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initFeaturesSlider();
     initFacultySlider();
+    initProgrammeForSlider();
     initTestimonialReadMore();
     initSkillsDots();
     initRecognitionDots();

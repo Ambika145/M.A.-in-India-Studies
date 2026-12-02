@@ -44,7 +44,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="Assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261202is">
 
     <!-- Critical: hero layout; enquiry form scrolls inside card only -->
     <style>
@@ -218,7 +218,37 @@
         .hero-section .hero-right {
           width: min(100%, 30rem) !important;
           max-width: min(100%, 30rem) !important;
-          margin-bottom: clamp(1.25rem, 4vw, 2rem) !important;
+          margin-top: 0.35rem !important;
+          margin-bottom: 0.75rem !important;
+        }
+
+        .hero-section .hero-center {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+        }
+
+        .hero-section .hero-student-stack {
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+
+        .hero-section .hero-student-img {
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          max-height: none !important;
+          object-fit: cover !important;
+          object-position: center center !important;
+          display: block !important;
+          margin: 0 !important;
+        }
+
+        .hero-section .hero-main {
+          gap: 0.5rem !important;
+          padding-bottom: 0.5rem !important;
         }
 
         .hero-section .hero-enquiry-card {
@@ -249,10 +279,11 @@
           max-height: 100dvh !important;
           box-sizing: border-box !important;
           overflow: hidden !important;
-          --hero-form-bar-gap: clamp(0.75rem, 2.2vh, 2rem);
+          /* Tight stack: form + image sit flush above the info banner */
+          --hero-form-bar-gap: 0.15rem;
           --hero-image-info-gap: 0;
           --hero-form-iframe-h: 100%;
-          --hero-img-max: min(84vh, 52rem);
+          --hero-img-max: min(92vh, 56rem);
         }
 
         .hero-section .hero-container {
@@ -319,28 +350,32 @@
         }
 
         .hero-section .hero-title {
-          /* Hybrid vw+vh so 100% desktop stays bold; still capped for fit */
-          font-size: clamp(1.95rem, min(5.1vh, 0.55rem + 2.35vw), 3.15rem) !important;
-          line-height: 1.22 !important;
+          /* Larger type for desktop readability */
+          font-size: clamp(2.2rem, min(5.8vh, 0.65rem + 2.7vw), 3.55rem) !important;
+          line-height: 1.2 !important;
           overflow: visible !important;
-          padding-top: 0.32em !important;
+          padding-top: 0.28em !important;
           margin-top: 0 !important;
         }
 
         .hero-section .hero-title-rule {
-          margin-top: clamp(0.5rem, 1.7vh, 1.1rem) !important;
+          margin-top: clamp(0.45rem, 1.5vh, 1rem) !important;
         }
 
         .hero-section .hero-subtitle {
-          font-size: clamp(1rem, min(2.9vh, 0.45rem + 1.05vw), 1.65rem) !important;
-          margin-top: clamp(0.75rem, 2.4vh, 1.55rem) !important;
-          line-height: 1.4 !important;
+          font-size: clamp(1.12rem, min(3.2vh, 0.5rem + 1.2vw), 1.85rem) !important;
+          margin-top: clamp(0.65rem, 2vh, 1.35rem) !important;
+          line-height: 1.38 !important;
         }
 
         .hero-section .hero-description {
-          font-size: clamp(0.95rem, min(2.45vh, 0.4rem + 0.9vw), 1.45rem) !important;
-          margin-top: clamp(0.6rem, 1.9vh, 1.25rem) !important;
+          font-size: clamp(1.05rem, min(2.7vh, 0.45rem + 1vw), 1.6rem) !important;
+          margin-top: clamp(0.5rem, 1.6vh, 1.1rem) !important;
           line-height: 1.55 !important;
+        }
+
+        .hero-section .hero-pretitle {
+          font-size: clamp(0.95rem, min(2.4vh, 0.4rem + 0.85vw), 1.2rem) !important;
         }
 
         .hero-section .btn-apply-now {
@@ -410,7 +445,7 @@
           justify-self: end !important;
           display: flex !important;
           flex-direction: column !important;
-          margin-top: clamp(0.5rem, 2vh, 1.75rem) !important;
+          margin-top: clamp(0.25rem, 1vh, 0.85rem) !important;
           margin-bottom: var(--hero-form-bar-gap) !important;
         }
 
@@ -448,7 +483,7 @@
       /* Short laptop viewports: tighten spacing only — keep type readable at 100% */
       @media screen and (min-width: 992px) and (max-height: 800px) {
         .hero-section {
-          --hero-form-bar-gap: clamp(0.5rem, 1.8vh, 1.25rem) !important;
+          --hero-form-bar-gap: 0.1rem !important;
         }
 
         .hero-section .hero-container {
@@ -521,8 +556,8 @@
          (heading + text + button) and the info bar fit without clipping. */
       @media screen and (min-width: 992px) and (max-height: 680px) {
         .hero-section {
-          --hero-form-bar-gap: clamp(0.5rem, 1.6vh, 1rem) !important;
-          --hero-img-max: min(76vh, 30rem) !important;
+          --hero-form-bar-gap: 0 !important;
+          --hero-img-max: min(88vh, 36rem) !important;
           /* Form is taller than the (shrunk) card → the card's scroll area shows
              its own scrollbar so the whole form incl. SUBMIT is reachable. */
           --hero-form-iframe-h: 32rem !important;
@@ -677,17 +712,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-info-inner">
         <div class="hero-info-item"><strong>Postgraduate Degree</strong></div>
         <div class="hero-info-item"><strong>Duration: 1 Year</strong></div>
-        <div class="hero-info-item"><strong>Batch Starts: March 2027</strong></div>
+        <div class="hero-info-item"><strong>Batch Starts: April 2027</strong></div>
         <div class="hero-info-item"><strong>100% Online</strong></div>
         <div class="hero-info-item"><strong>Easy EMI Options</strong></div>
-        </div>
       </div>
+    </div>
+    <div class="hero-scholarship-bar">
+      <p class="hero-scholarship-text">Naveen Jindal Scholarship for Public Leadership – Up to ₹1,75,000</p>
+    </div>
   </div>
 </section>
-
-      <div class="hero-scholarship-bar">
-        <p class="hero-scholarship-text">Naveen Jindal Scholarship for Public Leadership – Up to ₹1,75,000</p>
-      </div>
 
   <section class="features-section section-global">
   <div class="container features-container">
@@ -783,7 +817,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="programme-overview-side">
           <a href="#" class="programme-learn-more-btn npfWidgetButton npfWidget-163d3e432dd1cc62ee589e07272304d0">
             <span class="programme-learn-more-text">Learn More About<br>The Programme</span>
-            <span class="programme-learn-more-arrow" aria-hidden="true">&#8592;</span>
+            <span class="programme-learn-more-arrow" aria-hidden="true">&#8594;</span>
           </a>
           <figure class="programme-overview-finance">
             <img src="Assets/about the programme/2.png" alt="India Collage" class="programme-overview-img">
@@ -798,51 +832,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container programme-for-container">
     <h2 class="programme-for-title">Who Should <span class="text-gradient-teal">Apply?</span></h2>
 
-    <div class="programme-for-grid">
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Diplomats, Politicians and Journalists.svg" alt="Diplomats" class="programme-for-icon-img">
-              </div>
-        <h3 class="programme-for-card-title">Diplomats, Politicians and Journalists</h3>
-      </article>
+    <div class="programme-for-slider-wrap">
+      <button class="programme-for-arrow prev" type="button" aria-label="Previous audience">&#10094;</button>
+      <div class="programme-for-track" id="programmeForTrack">
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Diplomats, Politicians and Journalists.svg" alt="Diplomats" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Diplomats, Politicians and Journalists</h3>
+        </article>
 
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Traders, Investors and Entrepreneurs.svg" alt="Traders" class="programme-for-icon-img">
-            </div>
-        <h3 class="programme-for-card-title">Traders, Investors and Entrepreneurs</h3>
-      </article>
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Traders, Investors and Entrepreneurs.svg" alt="Traders" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Traders, Investors and Entrepreneurs</h3>
+        </article>
 
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Aspirants of Yoga, Meditation and Indian Spirituality.svg" alt="Yoga" class="programme-for-icon-img">
-            </div>
-        <h3 class="programme-for-card-title">Aspirants of Yoga, Meditation and Indian Spirituality</h3>
-      </article>
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Aspirants of Yoga, Meditation and Indian Spirituality.svg" alt="Yoga" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Aspirants of Yoga, Meditation and Indian Spirituality</h3>
+        </article>
 
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Members of the Indian Diaspora.svg" alt="Diaspora" class="programme-for-icon-img">
-            </div>
-        <h3 class="programme-for-card-title">Members of the Indian Diaspora</h3>
-      </article>
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Members of the Indian Diaspora.svg" alt="Diaspora" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Members of the Indian Diaspora</h3>
+        </article>
 
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Aspiring Scholars of India and South Asian Studies.svg" alt="Scholars" class="programme-for-icon-img">
-            </div>
-        <h3 class="programme-for-card-title">Aspiring Scholars of India and South Asian Studies</h3>
-      </article>
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Aspiring Scholars of India and South Asian Studies.svg" alt="Scholars" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Aspiring Scholars of India and South Asian Studies</h3>
+        </article>
 
-      <article class="programme-for-card">
-        <div class="programme-for-icon" aria-hidden="true">
-          <img src="Assets/who should apply/ICONS/Indophiles and Cultural Enthusiasts.svg" alt="Indophiles" class="programme-for-icon-img">
-              </div>
-        <h3 class="programme-for-card-title">Indophiles and Cultural Enthusiasts</h3>
-      </article>
+        <article class="programme-for-card">
+          <div class="programme-for-icon" aria-hidden="true">
+            <img src="Assets/who should apply/ICONS/Indophiles and Cultural Enthusiasts.svg" alt="Indophiles" class="programme-for-icon-img">
+          </div>
+          <h3 class="programme-for-card-title">Indophiles and Cultural Enthusiasts</h3>
+        </article>
       </div>
+      <button class="programme-for-arrow next" type="button" aria-label="Next audience">&#10095;</button>
     </div>
-  </section>
+  </div>
+</section>
 
 <section class="case-studies-section section-global">
     <div class="container">
@@ -884,20 +922,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="know-more-section section-global">
   <div class="container know-more-container">
     <div class="know-more-inner">
+      <h3 class="know-more-title">Need to know more?</h3>
       <div class="know-more-media">
         <img src="Assets/about the programme/1.png" alt="M.A. India Studies programme" class="know-more-img">
       </div>
       <div class="know-more-content">
-        <h3 class="know-more-title">Need to know more?</h3>
         <p class="know-more-lead">Explore the complete M.A. India Studies programme details.</p>
         <p class="know-more-text">
           Download the brochure to view the curriculum, interdisciplinary course structure, learning outcomes, and how this programme deepens understanding of India's society, culture, politics, and global role.
         </p>
         <a href="#" class="btn know-more-cta font-weight-bold npfWidgetButton npfWidget-163d3e432dd1cc62ee589e07272304d0">DOWNLOAD BROCHURE</a>
       </div>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
 <section class="tuition-section section-global" id="fees">
   <div class="tuition-panel tuition-panel--fees" id="tuitionPanel">
@@ -1297,19 +1335,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2 class="recognition-title">Recognitions and Accreditations</h2>
     <div class="recognition-grid" id="recognitionGrid">
       <div class="rec-card rec-card-small">
-        <img src="Assets/Recognitions/2.png" alt="Top 150 Under 50 Globally – QS 2022">
-    </div>
-      <div class="rec-card rec-card-small">
         <img src="Assets/Recognitions/1.png" alt="Institution of Eminence">
-          </div>
+      </div>
       <div class="rec-card rec-card-main">
         <img src="Assets/Recognitions/3.png" alt="No.1 Private University – QS 2021-2023">
-        </div>
+      </div>
       <div class="rec-card rec-card-small">
         <img src="Assets/Recognitions/4.png" alt="No.1 Globally for Online Learning – THE 2024">
       </div>
       <div class="rec-card rec-card-small">
-        <img src="Assets/Recognitions/5.png" alt="No.1 Globally for Online Learning – THE 2024">
+        <img src="Assets/Recognitions/5.png" alt="QS World University Rankings">
       </div>
     </div>
     <div class="recognition-dots" id="recognitionDots" role="tablist" aria-label="Recognition slides"></div>
@@ -1417,7 +1452,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261202is"></script>
 <script>
   (function () {
     var box = document.getElementById('programmeVideoBox');
