@@ -7933,26 +7933,54 @@ iframe {
 }
 
 /* ---- Dec 2026 India Studies polish (final overrides) ---- */
+/* Recognitions: equal card size + subtle hover enlarge */
+.recognition-grid,
+.recognition-grid--many {
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  padding: 18px 8px 12px !important;
+}
 .recognition-grid .rec-card,
-.recognition-grid--many .rec-card {
-  transform: scale(1);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  cursor: pointer;
+.recognition-grid .rec-card-small,
+.recognition-grid .rec-card-main,
+.recognition-grid--many .rec-card,
+.recognition-grid--many .rec-card-small,
+.recognition-grid--many .rec-card-main {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 280px !important;
+  padding: 14px 12px !important;
+  transform: scale(1) !important;
+  transform-origin: center center !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  cursor: pointer !important;
+  z-index: 2 !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .recognition-grid .rec-card:hover,
   .recognition-grid .rec-card.is-active,
   .recognition-grid--many .rec-card:hover,
   .recognition-grid--many .rec-card.is-active {
-    transform: scale(1.14) !important;
+    transform: scale(1.08) !important;
     z-index: 8 !important;
-    box-shadow: 0 14px 32px rgba(26, 35, 126, 0.32) !important;
+    box-shadow: 0 14px 32px rgba(26, 35, 126, 0.3) !important;
   }
-  .recognition-grid:has(.rec-card:hover) .rec-card:not(:hover),
-  .recognition-grid:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover),
-  .recognition-grid--many:has(.rec-card:hover) .rec-card:not(:hover),
-  .recognition-grid--many:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover) {
-    transform: scale(0.94) !important;
+}
+@media screen and (max-width: 991px) {
+  .recognition-grid .rec-card,
+  .recognition-grid .rec-card-small,
+  .recognition-grid .rec-card-main,
+  .recognition-grid--many .rec-card,
+  .recognition-grid--many .rec-card-small,
+  .recognition-grid--many .rec-card-main {
+    flex: 0 0 auto !important;
+    width: min(220px, 72vw) !important;
+    min-width: min(220px, 72vw) !important;
+    max-width: min(220px, 72vw) !important;
+    height: 260px !important;
   }
 }
 
