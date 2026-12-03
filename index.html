@@ -44,7 +44,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="Assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="Assets/apple-touch-icon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261202is2">
+    <link rel="stylesheet" href="css/style.css?v=20261202is2f1">
 
     <!-- Critical: hero layout; enquiry form scrolls inside card only -->
     <style>
@@ -218,7 +218,7 @@
         .hero-section .hero-right {
           width: min(100%, 30rem) !important;
           max-width: min(100%, 30rem) !important;
-          margin-top: 0.35rem !important;
+          margin-top: 0 !important;
           margin-bottom: 0.75rem !important;
         }
 
@@ -247,18 +247,20 @@
         }
 
         .hero-section .hero-main {
-          gap: 0.5rem !important;
+          gap: 0 !important;
+          row-gap: 0 !important;
           padding-bottom: 0.5rem !important;
         }
 
+        /* Show the full enquiry form on mobile (no cramped inner scroll box) */
         .hero-section .hero-enquiry-card {
           min-height: 18rem !important;
-          max-height: min(32rem, 78vh) !important;
+          max-height: none !important;
         }
 
         .hero-section .hero-npf-scroll {
-          max-height: min(360px, 54vh) !important;
-          overflow-y: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
         }
       }
 
@@ -651,6 +653,13 @@
         }
       }
 
+      /* Monuments image (trimmed PNG) always sits flush on the bottom edge:
+         on the info bar (desktop) and on the enquiry card (mobile). */
+      .hero-section .hero-student-img {
+        object-position: center bottom !important;
+        vertical-align: bottom !important;
+      }
+
     </style>
 </head>
 <body>
@@ -692,7 +701,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="hero-center">
         <div class="hero-student-stack">
-          <img src="Assets/hero/hero-monuments.png" alt="Iconic monuments of India" class="hero-student-img">
+          <img src="Assets/hero/hero-monuments-trim.png" alt="Iconic monuments of India" class="hero-student-img">
           </div>
         </div>
 
@@ -747,7 +756,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
               </div>
               <div class="feature-card">
-            <img src="Assets/about the programme/2.png" alt="World Ranked University" class="card-img">
+            <img src="Assets/Programme Highlights/image 3.png" alt="World Ranked University" class="card-img">
                 <div class="card-overlay">
               <h3 class="card-title">World Ranked University</h3>
               <p class="card-text">Study at JGU, a university ranked No. 1 in the world in the Times Higher Education Online Learning Rankings 2024.</p>
@@ -820,7 +829,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="programme-learn-more-arrow" aria-hidden="true">&#8594;</span>
           </a>
           <figure class="programme-overview-finance">
-            <img src="Assets/Programme Highlights/image 3.png" alt="India Collage" class="programme-overview-img">
+            <img src="Assets/about the programme/2.png" alt="Buddha statue, Sikkim" class="programme-overview-img programme-overview-img--top">
           </figure>
       </div>
     </div>
@@ -924,7 +933,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="know-more-inner">
       <h3 class="know-more-title">Need to know more?</h3>
       <div class="know-more-media">
-        <img src="Assets/about the programme/1.png" alt="M.A. India Studies programme" class="know-more-img">
+        <img src="Assets/need to know more/konark-wheel.jpg" alt="Konark Sun Temple chariot wheel" class="know-more-img know-more-img--wheel">
       </div>
       <div class="know-more-content">
         <p class="know-more-lead">Explore the complete M.A. India Studies programme details.</p>

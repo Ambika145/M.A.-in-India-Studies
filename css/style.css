@@ -8086,3 +8086,162 @@ iframe {
 .programme-for-title {
   text-align: center !important;
 }
+
+/* =========================================================
+   UI/UX fix pass (Dec 2026) — final overrides
+   ========================================================= */
+
+/* 1) Who Should Apply — taller, roomier cards */
+.programme-for-track {
+  padding-top: 48px !important;
+  padding-bottom: 16px !important;
+}
+.programme-for-card {
+  min-height: 230px !important;
+  justify-content: center !important;
+  padding: 64px clamp(16px, 1.6vw, 24px) 32px !important;
+}
+.programme-for-icon {
+  top: -40px !important;
+  width: 80px !important;
+  height: 80px !important;
+}
+.programme-for-icon-img {
+  width: 46px !important;
+  height: 46px !important;
+}
+.programme-for-card-title {
+  font-size: clamp(1rem, 1.25vw, 1.15rem) !important;
+  line-height: 1.4 !important;
+}
+@media screen and (max-width: 767px) {
+  /* one full card per view — no half-cut neighbour */
+  .programme-for-track {
+    gap: 16px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .programme-for-card {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    min-height: 210px !important;
+    scroll-snap-align: start !important;
+  }
+}
+
+/* 2) Enquire Now — iframe needs a real height (height:auto collapses it to 150px) */
+.enquire-section .enquire-card {
+  min-height: 600px !important;
+}
+.enquire-section .enquire-form-panel .npf_wgts,
+.enquire-section .enquire-form-panel .npf_wgts iframe,
+.enquire-section .npf_wgts,
+.enquire-section .npf_wgts iframe {
+  height: 560px !important;
+  min-height: 560px !important;
+  max-height: none !important;
+}
+@media screen and (max-width: 991px) {
+  .enquire-section .enquire-card { min-height: 0 !important; }
+  .enquire-section .enquire-form-panel .npf_wgts,
+  .enquire-section .enquire-form-panel .npf_wgts iframe,
+  .enquire-section .npf_wgts,
+  .enquire-section .npf_wgts iframe {
+    height: 600px !important;
+    min-height: 600px !important;
+  }
+}
+
+/* Hero enquiry form on tablet/mobile — show the whole form */
+@media screen and (max-width: 991px) {
+  .hero-enquiry-card .npf_wgts,
+  .hero-enquiry-card .npf_wgts iframe {
+    height: 520px !important;
+    min-height: 520px !important;
+    max-height: none !important;
+  }
+}
+
+/* 3) Hero mobile — no gap between monuments image and enquiry card */
+@media screen and (max-width: 991px) {
+  .hero-section .hero-main { gap: 0 !important; row-gap: 0 !important; }
+  .hero-section .hero-center,
+  .hero-section .hero-student-stack,
+  .hero-section .hero-student-img {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .hero-section .hero-student-img { display: block !important; }
+  .hero-section .hero-right,
+  .hero-section .hero-enquiry-card {
+    margin-top: 0 !important;
+  }
+}
+
+/* 4) Recognitions mobile — exactly one full card per slide */
+@media screen and (max-width: 991px) {
+  .recognition-grid,
+  .recognition-grid--many {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 16px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    scrollbar-width: none !important;
+  }
+  .recognition-grid::-webkit-scrollbar { display: none !important; }
+  .recognition-grid .rec-card,
+  .recognition-grid .rec-card-small,
+  .recognition-grid .rec-card-main,
+  .recognition-grid--many .rec-card,
+  .recognition-grid--many .rec-card-small,
+  .recognition-grid--many .rec-card-main {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 320px !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+  }
+}
+
+/* 5) Need to know more — unique image (was a duplicate of About campus photo) */
+.know-more-img--wheel {
+  aspect-ratio: 4 / 3;
+  height: auto !important;
+  object-fit: cover !important;
+  object-position: 70% center !important;
+}
+
+/* Recognitions tablet — two cards per view (one only on phones) */
+@media screen and (min-width: 576px) and (max-width: 991px) {
+  .recognition-grid .rec-card,
+  .recognition-grid .rec-card-small,
+  .recognition-grid .rec-card-main,
+  .recognition-grid--many .rec-card,
+  .recognition-grid--many .rec-card-small,
+  .recognition-grid--many .rec-card-main {
+    flex: 0 0 calc((100% - 16px) / 2) !important;
+    width: calc((100% - 16px) / 2) !important;
+    min-width: calc((100% - 16px) / 2) !important;
+    max-width: calc((100% - 16px) / 2) !important;
+  }
+}
+
+/* Enquire — centre the info copy beside the taller form */
+@media screen and (min-width: 992px) {
+  .enquire-section .enquire-info-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+}
+
+/* About — keep the Buddha's head in frame when cropped */
+.programme-overview-img--top {
+  object-position: center 12% !important;
+}
