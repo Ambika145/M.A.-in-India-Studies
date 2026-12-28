@@ -163,58 +163,71 @@
     goToSlide(0);
   }
 
-  function initRecognitionDots() {
-    var grid = document.getElementById('recognitionGrid');
-    var dotsContainer = document.getElementById('recognitionDots');
-    if (!grid || !dotsContainer) return;
+  /* Recognitions: whole cards only, one dot per page of --per-view cards */
+  function initRecognitionCarousel() {
+    var root = document.getElementById('recCarousel');
+    if (!root) return;
+    var track = root.querySelector('.rec-track');
+    var pagesBox = root.querySelector('.rec-pages');
+    var arrows = root.querySelectorAll('.rec-arrow');
+    var items = track.children;
+    var perView = 0;
+    var pages = 1;
+    var page = 0;
 
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
-    var scrollTimer = null;
+    function offset(i) { return items[i].offsetLeft - items[0].offsetLeft; }
 
-    function updateDots(index) {
-      var dots = dotsContainer.querySelectorAll('.recognition-dot');
-      Array.prototype.forEach.call(dots, function (dot, i) {
-        var active = i === index;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    function mark(index) {
+      page = index;
+      Array.prototype.forEach.call(pagesBox.children, function (dot, i) {
+        dot.classList.toggle('active', i === page);
+        dot.setAttribute('aria-current', i === page ? 'true' : 'false');
       });
+      arrows[0].disabled = page <= 0;
+      arrows[1].disabled = page >= pages - 1;
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
+    function go(index) {
+      var target = Math.max(0, Math.min(index, pages - 1));
+      track.scrollTo({ left: offset(target * perView), behavior: 'smooth' });
+      mark(target);
     }
 
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
-      var nearest = 0;
-      var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
+    function build() {
+      var next = parseInt(window.getComputedStyle(root).getPropertyValue('--per-view'), 10) || 1;
+      if (next === perView) return;
+      perView = next;
+      pages = Math.ceil(items.length / perView);
+      pagesBox.innerHTML = '';
+      for (var i = 0; i < pages; i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'rec-page';
+        dot.setAttribute('aria-label', 'Go to page ' + (i + 1));
+        dot.addEventListener('click', go.bind(null, i));
+        pagesBox.appendChild(dot);
+      }
+      track.scrollLeft = 0;
+      mark(0);
+    }
+
+    Array.prototype.forEach.call(arrows, function (arrow) {
+      arrow.addEventListener('click', function () {
+        go(page + Number(arrow.getAttribute('data-dir')));
       });
-      return nearest;
-    }
-
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
     });
 
-    grid.addEventListener('scroll', function () {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+    var timer = null;
+    track.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var max = track.scrollWidth - track.clientWidth;
+        mark(track.scrollLeft >= max - 4 ? pages - 1 : Math.round(track.scrollLeft / offset(1) / perView));
+      }, 80);
     }, { passive: true });
+
+    window.addEventListener('resize', build);
+    build();
   }
 
   function initTuitionTabs() {
@@ -341,7 +354,7 @@
     initProgrammeForSlider();
     initTestimonialReadMore();
     initSkillsDots();
-    initRecognitionDots();
+    initRecognitionCarousel();
     initTuitionTabs();
     initHeroApply();
   });
